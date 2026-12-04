@@ -1,0 +1,11 @@
+# Decisions
+
+Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
+
+## 2026-12-04: program start
+- Goal (user): find out whether free data, a laptop and AI can produce a good enough trading strategy. Task: a portfolio of independent, rules-based strategies that together beat the market with acceptable risk, using free data only. Reason: `steel-share-price` (Stages 0-3, Track A) found no reliable edge in predicting single steel stocks.
+- Benchmark: a 60/40 portfolio; the exact ETFs are fixed in the pre-registration.
+- Leverage: up to 1.5x at portfolio level; unlevered results reported too.
+- First sleeves: trend (time-series momentum), cross-asset relative momentum, carry and term structure. The commodity-to-equity lead is not in the first set.
+- Repo: `free-data-strategies`, public (branch rules on the free plan), set up like `steel-share-price`.
+- Raw data is append-only, enforced by `check_data.py` in CI: a raw file on a branch must start with the exact bytes it has on `main`.
