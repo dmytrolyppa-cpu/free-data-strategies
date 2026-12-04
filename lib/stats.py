@@ -7,7 +7,8 @@ comparable:
 - dm_test: Diebold-Mariano with the Harvey-Leybourne-Newbold correction, as in margins_earnings.py
 - clark_west: Clark-West on a series of loss differentials, as in stage3_models.py
 
-New here: oos_r2, qlike, mse_log, dm_loss for the volatility work of Track A.
+New here: oos_r2, qlike, mse_log, dm_loss for the volatility work of Track A; ols_alpha_nw and
+deflated_sharpe for portfolio v1 (CI does not install statsmodels, so the regression is here).
 numpy and scipy only.
 """
 
@@ -123,3 +124,54 @@ def qlike(var_true, var_fcst):
 def mse_log(vol_true, vol_fcst):
     """Squared error of log volatility, per observation."""
     return (np.log(np.asarray(vol_true, dtype=float)) - np.log(np.asarray(vol_fcst, dtype=float))) ** 2
+
+
+def ols_alpha_nw(y, x, lags):
+    """OLS of y on a constant and x, with a Newey-West (Bartlett) covariance.
+
+    No small-sample correction. Returns a dict: alpha, beta, se (of alpha), t, p (one-sided,
+    normal, for alpha > 0), n. Rows with a missing value are dropped.
+    """
+    y = np.asarray(y, dtype=float)
+    x = np.asarray(x, dtype=float)
+    ok = np.isfinite(y) & np.isfinite(x)
+    y, x = y[ok], x[ok]
+    n = len(y)
+    if n < 10:
+        return {"alpha": np.nan, "beta": np.nan, "se": np.nan, "t": np.nan, "p": np.nan, "n": n}
+    X = np.column_stack([np.ones(n), x])
+    b, *_ = np.linalg.lstsq(X, y, rcond=None)
+    u = X * (y - X @ b)[:, None]
+    S = u.T @ u / n
+    for k in range(1, lags + 1):
+        g = u[k:].T @ u[:-k] / n
+        S += (1 - k / (lags + 1)) * (g + g.T)
+    Q = np.linalg.inv(X.T @ X / n)
+    V = Q @ S @ Q / n
+    se = float(np.sqrt(V[0, 0]))
+    t = b[0] / se
+    return {"alpha": b[0], "beta": b[1], "se": se, "t": t, "p": float(stats.norm.sf(t)), "n": n}
+
+
+def deflated_sharpe(returns, n_trials, sr_var):
+    """Deflated Sharpe ratio (Bailey and Lopez de Prado 2014), per-period units.
+
+    returns: the chosen strategy's per-period excess returns; n_trials: number of strategies
+    tried; sr_var: variance of the per-period Sharpe ratios across the trials. Returns the
+    probability that the true Sharpe ratio exceeds the best one expected from n_trials of luck.
+    """
+    r = np.asarray(returns, dtype=float)
+    r = r[np.isfinite(r)]
+    T = len(r)
+    sr = r.mean() / r.std(ddof=1)
+    g3 = stats.skew(r)
+    g4 = stats.kurtosis(r, fisher=False)
+    if n_trials <= 1 or sr_var <= 0:
+        sr0 = 0.0
+    else:
+        em = 0.5772156649
+        z1 = stats.norm.ppf(1 - 1 / n_trials)
+        z2 = stats.norm.ppf(1 - 1 / (n_trials * np.e))
+        sr0 = np.sqrt(sr_var) * ((1 - em) * z1 + em * z2)
+    z = (sr - sr0) * np.sqrt(T - 1) / np.sqrt(1 - g3 * sr + (g4 - 1) / 4 * sr**2)
+    return float(stats.norm.cdf(z))

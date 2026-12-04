@@ -89,3 +89,33 @@ def test_latest_keeps_newest_version():
     out = latest(df, ["date", "ticker"]).set_index("date")
     assert out.loc["2026-01-02", "adj_close"] == "99"
     assert len(out) == 2
+
+
+def test_ols_alpha_nw_matches_hand_computation():
+    from lib.stats import ols_alpha_nw
+
+    rng = np.random.default_rng(0)
+    x = rng.normal(0, 0.04, 120)
+    y = 0.002 + 0.5 * x + rng.normal(0, 0.01, 120)
+    r = ols_alpha_nw(y, x, lags=0)
+    b = np.polyfit(x, y, 1)
+    assert r["alpha"] == pytest.approx(b[1]) and r["beta"] == pytest.approx(b[0])
+    # lags = 0 is White's HC0 covariance
+    X = np.column_stack([np.ones(120), x])
+    e = y - X @ np.array([b[1], b[0]])
+    inv = np.linalg.inv(X.T @ X)
+    v = inv @ (X.T * e**2) @ X @ inv
+    assert r["se"] == pytest.approx(np.sqrt(v[0, 0]))
+    assert r["p"] == pytest.approx(1 - __import__("scipy").stats.norm.cdf(r["t"]))
+    r3 = ols_alpha_nw(y, x, lags=3)
+    assert r3["alpha"] == pytest.approx(r["alpha"]) and r3["se"] != r["se"]
+
+
+def test_deflated_sharpe_falls_with_more_trials():
+    from lib.stats import deflated_sharpe
+
+    rng = np.random.default_rng(1)
+    r = rng.normal(0.01, 0.03, 144)
+    one = deflated_sharpe(r, 1, 0.0)
+    many = deflated_sharpe(r, 50, 0.01)
+    assert 0.5 < one <= 1 and many < one
