@@ -1,26 +1,32 @@
 # Status
 
-As of 2026-12-04. Keep this file short: current state and next step only. Decisions go in `docs/DECISIONS.md`, results in `docs/findings/`.
+As of 2026-12-04 (end of session). Keep this file short: current state and next step only. Decisions go in `docs/DECISIONS.md`, results in `docs/findings/`.
 
 ## Where things stand
-- **Repo created 2026-12-04.** Setup copied from `steel-share-price`: rules, hooks, CI (`check_data`, `tests`), branch protection, `lib/` with tests. No data and no results yet.
-- **Background:** `steel-share-price` found no reliable edge in predicting ten steel producers from free data. Monthly returns were close to unpredictable. One weak signal remains, the Chinese HRC lead, which is on its forward ledger. HAR is a good volatility model there.
+- **Repo set up 2026-12-04** like `steel-share-price`: rules, hooks, CI (`check_data`, `tests` required), branch protection, `lib/` with tests.
+- **Data:** 34 ETFs (Yahoo split-adjusted closes, plus dividends and splits) and 10 FRED series, from launch. Total returns checked against published years: SPY 2008 -36.8%, AGG 2008 +7.9%, TLT 2022 -31.2%.
+  - The nightly refresh runs on weekdays at 23:47 (`fds-refresh.timer`, lingering on). It opens a PR only when raw data changed.
+- **Portfolio v1** (`prereg/portfolio_v1.md`, with an implementation Amendment):
+  - Code: `lib/` (returns, pit, strategies, backtest, sleeves, stats) and `scripts/analysis/portfolio_v1.py`. 69 tests pass, including a point-in-time test shown to catch lag errors.
+  - **Development run 1 (2005-2014), trial 1: the portfolio fails.**
+    - Alpha -0.6% a year (t -0.51); Sharpe -0.23, vs 0.61 for 60/40 and 0.41 for the no-signal baseline.
+    - Only the trend sleeve is positive: +2.2% a year, t 0.92, correlation -0.24 with 60/40.
+    - Causes: the 1.5x gross cap binds every month, and 1/σ weights fill the book with short Treasuries (IEF and SHY take 0.56 of the gross), so the book runs at 4.5% volatility instead of 12%. Turnover of 9.8x a year costs 1.0% a year. Momentum crashed in 2009.
+    - Details: `docs/findings/portfolio_v1_development.md`.
+  - **The test period 2015-01 to 2026-10 is untouched.**
+- **Background:** `steel-share-price` found no reliable edge in steel stocks. Its forward ledger (HRC lead, HAR-X) continues there; its first forecasts are due by 2026-12-31.
 
-## Program (agreed 2026-12-04)
-- **Goal:** a portfolio of independent, rules-based strategies on free data that beats a 60/40 portfolio with acceptable risk. Leverage up to 1.5x; unlevered results reported too.
-- **First sleeves:** trend (time-series momentum), cross-asset relative momentum, carry and term structure. They trade about 30-40 liquid US-listed ETFs with monthly signals and 10 bps per side.
-- **Primary test:** the portfolio's alpha against 60/40. Development 2005-2014; test 2015-01 to 2026-10, run once; then forward months and paper trading.
-- **Power:** three sleeves with information ratio (IR) 0.4 each and correlation 0.2 give a portfolio IR of about 0.59, so t ≈ 2.0 over the 12 test years. That is borderline.
+## Decision pending (user), first thing next session
+1. **Run the registered v1 test once anyway.** It would most likely say "not supported", and it would use up 2015-2026 as a test period for any later design.
+2. **Stop v1 at development and write `prereg/portfolio_v2.md` (Claude's recommendation).** It would fix the design flaws found in development. Candidates:
+   - no SHY, and no 1/σ tilt that fills the cap with short bonds (for example equal risk per asset class);
+   - only the slower 12-month trend signal;
+   - trend as the core sleeve;
+   - a cap that fits the volatility target.
 
-## Next steps
-1. Pre-registration `prereg/portfolio_v1.md`: committed 2026-12-04.
-   - Long/short sleeves, 12% volatility, gross exposure capped at 1.5x.
-   - 34 ETFs; 60/40 = 60% SPY and 40% AGG.
-   - Test 2015-01 to 2026-10, run once.
-2. Fetchers: done 2026-12-04.
-   - Yahoo ETF bars and dividends/splits for all 34 ETFs from their launch, and 10 FRED series.
-   - Checked: total returns rebuilt from close and dividends match published years (SPY 2008 -36.8%, AGG 2008 +7.9%, TLT 2022 -31.2%).
-   - Nightly refresh at 23:47 (`fds-refresh.timer`).
-3. Code: done 2026-12-04 (`lib/` returns, pit, strategies, backtest, sleeves; `scripts/analysis/portfolio_v1.py`; point-in-time test). Implementation Amendment committed before the first run.
-4. **Development run (2005-2014): the portfolio fails** (alpha -0.6% a year, Sharpe -0.23 vs 60/40 0.61). Only trend is positive. The 1.5x cap binds every month, so the book runs at 4.5% volatility, mostly in short Treasuries. See `docs/findings/portfolio_v1_development.md`.
-5. **Decision pending (user):** run the registered test once anyway, or write a v2 pre-registration that fixes the design. The test period is untouched.
+   Caveat: v2 is designed after seeing 2005-2014, so its development numbers will flatter it. The untouched test period keeps it honest. All v1 trials count in the deflated Sharpe ratio.
+
+## Next steps after the decision
+- For v2: `/new-stage` design (ask only the decisions that matter), then `/prereg`, then code changes in `lib/` with tests, then a development run with `log_trial`.
+- Only after that: the test, once, with `--test`, after the user says go.
+- Record the decision in `docs/DECISIONS.md`.
