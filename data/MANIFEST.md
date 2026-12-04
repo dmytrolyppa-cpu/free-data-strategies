@@ -1,6 +1,6 @@
 # Data manifest
 
-Generated 2026-12-04T16:26:13+00:00 by `scripts/fetch/`. Do not edit by hand.
+Generated 2026-12-04T16:33:56+00:00 by `scripts/fetch/`. Do not edit by hand.
 
 ## Files
 
