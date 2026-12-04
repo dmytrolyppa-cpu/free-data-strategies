@@ -21,4 +21,6 @@ As of 2026-12-04. Keep this file short: current state and next step only. Decisi
    - Yahoo ETF bars and dividends/splits for all 34 ETFs from their launch, and 10 FRED series.
    - Checked: total returns rebuilt from close and dividends match published years (SPY 2008 -36.8%, AGG 2008 +7.9%, TLT 2022 -31.2%).
    - Nightly refresh at 23:47 (`fds-refresh.timer`).
-3. Code: signals, the sleeves, the portfolio, the benchmark and baselines; a point-in-time test. Then the development run, then the test run once.
+3. Code: done 2026-12-04 (`lib/` returns, pit, strategies, backtest, sleeves; `scripts/analysis/portfolio_v1.py`; point-in-time test). Implementation Amendment committed before the first run.
+4. **Development run (2005-2014): the portfolio fails** (alpha -0.6% a year, Sharpe -0.23 vs 60/40 0.61). Only trend is positive. The 1.5x cap binds every month, so the book runs at 4.5% volatility, mostly in short Treasuries. See `docs/findings/portfolio_v1_development.md`.
+5. **Decision pending (user):** run the registered test once anyway, or write a v2 pre-registration that fixes the design. The test period is untouched.

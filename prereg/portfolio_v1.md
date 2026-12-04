@@ -121,4 +121,38 @@ Decisions taken with the user on 2026-12-04 (long/short sleeves, 12% portfolio v
 - **Development variants allowed:** at most 5 logged runs that change anything, for bug fixes only. The parameters above are fixed. The exploratory robustness variants are reported, never selected. Hansen's SPA test across all logged variants is reported with the test.
 
 ## Amendments
-- (none)
+
+### 2026-12-04: implementation details, before the first development run
+Committed after the code (`scripts/analysis/portfolio_v1.py`, `lib/`) and before any run. None of these changes a rule above; they fix the choices the text left open.
+1. **Prices:** total returns are built from Yahoo's split-adjusted close and the dividends file, (close_t + dividend_t) / close_{t-1} - 1 (DECISIONS 2026-12-04), instead of Yahoo's adjusted close. Same total return; no restatement. Trading calendar: SPY's dates. A missing bar keeps the last close (return 0 that day).
+2. **T-bill:** daily return = DGS3MO known before the day (dated the previous day or earlier) / 100 / 252. It is used for cash, borrowing, excess returns and the trend sleeve's T-bill return.
+3. **Eligibility:** an ETF is eligible at a signal date if its first close is at least 13 calendar months earlier.
+4. **Momentum window:** the return from the close of month t-12 to the close of month t-1 (months t-11 to t-1). σ is the annualised standard deviation of the daily returns in that same window. Each leg has floor(n / 3) ETFs, with at least 3 scores.
+5. **Carry:**
+   - The FX part runs once at least 4 currency ETFs are eligible (2 long, 2 short). Before that, the carry sleeve is the duration part alone.
+   - The US rate is `IR3TIB01USM156N`, with the same two-month lag as the foreign rates.
+   - "Equal risk" means each part is scaled to 10% before averaging; the sleeve is then scaled to 10% again.
+   - The duration sign uses the yields dated the day before the signal date.
+6. **Accounting:**
+   - Positions drift daily. On a trade date, the day's return goes to the old positions, then the book moves to the target at the close.
+   - Cost = 10 bps × Σ|w_new − w_drifted|.
+   - Cash = 1 − Σ longs earns the T-bill. If it is negative, it pays the T-bill + 1.5%.
+   - Shorts pay 1% a year on their absolute weight.
+   - The 60/40 uses the same engine (monthly rebalance, 10 bps).
+7. **Monthly results:**
+   - Calendar months. Excess = compounded net return minus the compounded T-bill.
+   - α: OLS with Newey-West (Bartlett, 3 lags, no small-sample correction); one-sided p from the normal distribution.
+   - Sharpe = mean / sd of monthly excess × √12. Maximum drawdown on month-end NAV, with the start counting as a peak.
+   - Each period's simulation starts at the trade date that follows the signal at the end of the month before the period, with an empty book.
+   - The development run cuts all data after 2014-12-31 before computing anything.
+8. **Placebos:**
+   - Placebo 1 permutes the rows of each sleeve's signal matrix over the period's signal months. Duration and FX carry share the carry permutation. Signals of ETFs not eligible in the target month are dropped.
+   - Placebo 4 draws each sleeve's signal values from that sleeve's pooled distribution. Each ETF keeps last month's random value or redraws, with a redraw probability set so the expected month-to-month change rate equals the real signal's.
+   - Both use 200 draws, seed 20261204, and one random-number stream: Placebo 1, then Placebo 4.
+9. **Secondary and exploratory:**
+   - Each sleeve alone is run at its 10% target with the 1.5 gross cap.
+   - Long-only sets shorts to zero after scaling and the cap, with no rescaling.
+   - The overlay is 60/40's net return plus 0.5 × the portfolio's excess return.
+   - "Sleeves by inverse volatility" weights the sleeves by 1 / each sleeve's realised volatility over the past 252 days, using each sleeve-alone simulation. Weights are equal until 126 days are available.
+   - The variance of Sharpe ratios for the deflated Sharpe ratio is taken across this run's variants. The number of trials is the sum of `n_variants` over the logged runs of this track plus this run's variants.
+   - SPA uses losses = minus monthly excess returns against the 60/40's, a block length of 6 and 1,000 bootstrap replications.
