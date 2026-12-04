@@ -1,0 +1,5 @@
+# Rows wrong at the source, excused from the value checks in scripts/validate/check_data.py.
+# Raw data is never edited; each entry needs a reason. file is relative to data/raw/;
+# key is the ticker or series.
+excused: []
+#  - {file: prices/etf_daily.csv, date: 2008-10-10, key: XYZ, reason: "Yahoo low of 0.01 on this day; source error"}

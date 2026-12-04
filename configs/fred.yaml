@@ -1,0 +1,14 @@
+# FRED series for portfolio v1. lag: when a value dated d may be used.
+#   daily: from the next calendar day (FRED posts H.15 yields after the close).
+#   monthly: the value for month m is used from the end of month m+2 (prereg: two-month lag).
+series:
+  DGS3MO: {freq: daily, lag: next_day, note: "3-month Treasury constant maturity, percent"}
+  DGS10: {freq: daily, lag: next_day, note: "10-year Treasury constant maturity, percent"}
+  IR3TIB01USM156N: {freq: monthly, lag: 2_months, note: "OECD 3-month interbank rate, US"}
+  IR3TIB01DEM156N: {freq: monthly, lag: 2_months, note: "OECD 3-month rate, Germany (euro)"}
+  IR3TIB01JPM156N: {freq: monthly, lag: 2_months, note: "OECD 3-month rate, Japan"}
+  IR3TIB01GBM156N: {freq: monthly, lag: 2_months, note: "OECD 3-month rate, UK (stops 2026-01)"}
+  IRSTCI01GBM156N: {freq: monthly, lag: 2_months, note: "OECD overnight rate, UK (fallback)"}
+  IR3TIB01AUM156N: {freq: monthly, lag: 2_months, note: "OECD 3-month rate, Australia"}
+  IR3TIB01CAM156N: {freq: monthly, lag: 2_months, note: "OECD 3-month rate, Canada"}
+  IR3TIB01CHM156N: {freq: monthly, lag: 2_months, note: "OECD 3-month rate, Switzerland"}

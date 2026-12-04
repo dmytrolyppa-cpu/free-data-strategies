@@ -3,6 +3,8 @@
 Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
 
 ## 2026-12-04: program start
+- Raw ETF prices: Yahoo daily bars with split-adjusted close (not Yahoo's dividend-adjusted adj_close, which restates the whole history at every dividend), plus a file of dividends and splits; total returns are built from both. One file per ticker (`data/raw/prices/etf_daily/<TICKER>.csv`). A split triggers a full re-fetch of that ticker.
+- Daily refresh by a systemd user timer on weekdays at 23:47, ten minutes after the steel refresh.
 - Portfolio v1 (`prereg/portfolio_v1.md`): the sleeves may short ETFs, as in the literature (1% a year borrow fee, no interest on short proceeds); a long-only version is reported as a check.
 - Portfolio v1: target volatility 12% a year; gross exposure capped at 1.5x NAV.
 - Portfolio v1 data: euro rate from Germany's OECD 3-month rate; UK 3-month rate with the overnight rate where it is missing (the OECD euro-area and UK 3-month series stop at 2026-01).

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the free-data-strategies refresh on weekdays at 23:47 (laptop time zone)
+
+[Timer]
+# 23:47 in Central Europe is 17:47 or 18:47 in New York: after the US close, so bars are final.
+OnCalendar=Mon..Fri *-*-* 23:47:00
+# If the laptop was asleep or off at 23:47, run once as soon as it is back.
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,40 @@
+# ETF universe for portfolio v1 (prereg/portfolio_v1.md, section 2). Fixed; changes need an Amendment.
+# class: asset class. currency: true for the currency ETFs (excluded from cross-asset momentum;
+# FXE..FXF form the carry sleeve's currency part, with the OECD rate series named in rate).
+etfs:
+  SPY: {class: us_equity}
+  IWM: {class: us_equity}
+  EFA: {class: intl_equity}
+  EEM: {class: intl_equity}
+  EWJ: {class: intl_equity}
+  VGK: {class: intl_equity}
+  XLB: {class: us_sector}
+  XLE: {class: us_sector}
+  XLF: {class: us_sector}
+  XLI: {class: us_sector}
+  XLK: {class: us_sector}
+  XLP: {class: us_sector}
+  XLU: {class: us_sector}
+  XLV: {class: us_sector}
+  XLY: {class: us_sector}
+  SHY: {class: treasury}
+  IEF: {class: treasury}
+  TLT: {class: treasury}
+  TIP: {class: treasury}
+  LQD: {class: credit}
+  AGG: {class: credit}
+  HYG: {class: credit}
+  EMB: {class: credit}
+  GLD: {class: real_asset}
+  SLV: {class: real_asset}
+  DBC: {class: real_asset}
+  VNQ: {class: real_asset}
+  FXE: {class: currency, currency: true, rate: [IR3TIB01DEM156N]}
+  FXY: {class: currency, currency: true, rate: [IR3TIB01JPM156N]}
+  FXB: {class: currency, currency: true, rate: [IR3TIB01GBM156N, IRSTCI01GBM156N]}  # 3-month, else overnight
+  FXA: {class: currency, currency: true, rate: [IR3TIB01AUM156N]}
+  FXC: {class: currency, currency: true, rate: [IR3TIB01CAM156N]}
+  FXF: {class: currency, currency: true, rate: [IR3TIB01CHM156N]}
+  UUP: {class: currency, currency: true}
+benchmark: {SPY: 0.6, AGG: 0.4}
+history_start: "1993-01-01"
