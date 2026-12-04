@@ -13,10 +13,9 @@ As of 2026-12-04. Keep this file short: current state and next step only. Decisi
 - **Power:** three sleeves with information ratio (IR) 0.4 each and correlation 0.2 give a portfolio IR of about 0.59, so t ≈ 2.0 over the 12 test years. That is borderline.
 
 ## Next steps
-1. Pre-registration `prereg/portfolio_v1.md` (`/prereg`):
-   - the ETF universe rule and the 60/40 definition (default 60% SPY, 40% AGG, rebalanced monthly);
-   - each sleeve's rule with textbook parameters;
-   - leverage financing cost (default 3-month T-bill plus 1.5%);
-   - power, placebos, and the decision rule.
-2. Fetchers: Yahoo ETF prices (daily, adjusted), FRED rates. Then `check_data`, the manifest, and a refresh timer.
-3. Code, development run, then the test run once.
+1. Pre-registration `prereg/portfolio_v1.md`: committed 2026-12-04.
+   - Long/short sleeves, 12% volatility, gross exposure capped at 1.5x.
+   - 34 ETFs; 60/40 = 60% SPY and 40% AGG.
+   - Test 2015-01 to 2026-10, run once.
+2. Fetchers: Yahoo ETF daily prices (adjusted) and FRED rates (DGS3MO, DGS10, OECD 3-month rates). Then the manifest, `check_data` and a refresh timer.
+3. Code: signals, the sleeves, the portfolio, the benchmark and baselines; a point-in-time test. Then the development run, then the test run once.

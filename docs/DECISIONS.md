@@ -3,6 +3,9 @@
 Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
 
 ## 2026-12-04: program start
+- Portfolio v1 (`prereg/portfolio_v1.md`): the sleeves may short ETFs, as in the literature (1% a year borrow fee, no interest on short proceeds); a long-only version is reported as a check.
+- Portfolio v1: target volatility 12% a year; gross exposure capped at 1.5x NAV.
+- Portfolio v1 data: euro rate from Germany's OECD 3-month rate; UK 3-month rate with the overnight rate where it is missing (the OECD euro-area and UK 3-month series stop at 2026-01).
 - Goal (user): find out whether free data, a laptop and AI can produce a good enough trading strategy. Task: a portfolio of independent, rules-based strategies that together beat the market with acceptable risk, using free data only. Reason: `steel-share-price` (Stages 0-3, Track A) found no reliable edge in predicting single steel stocks.
 - Benchmark: a 60/40 portfolio; the exact ETFs are fixed in the pre-registration.
 - Leverage: up to 1.5x at portfolio level; unlevered results reported too.
