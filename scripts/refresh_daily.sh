@@ -43,9 +43,12 @@ run_fetch fetch_fred python3 scripts/fetch/fetch_fred.py
 
 python3 scripts/validate/check_data.py || fail "check_data failed (see the lines above)"
 
-if git diff --quiet -- data/raw data/MANIFEST.md && \
+# Only new raw rows count. The manifest is regenerated on every run (its timestamp changes),
+# so a manifest-only change is discarded rather than committed.
+if git diff --quiet -- data/raw && \
    [[ -z "$(git ls-files --others --exclude-standard data/raw)" ]]; then
   echo "No new data. Nothing to commit."
+  git checkout -q -- data/MANIFEST.md
   git checkout -q main
   git branch -D "$BRANCH"
   exit 0

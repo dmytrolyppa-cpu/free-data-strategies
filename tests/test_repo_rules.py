@@ -27,3 +27,10 @@ def test_refresh_waits_before_watching_checks():
 def test_raw_data_is_protected_from_claude():
     settings = (REPO / ".claude" / "settings.json").read_text()
     assert "Edit(/data/raw/**)" in settings and "Read(/.env)" in settings
+
+
+def test_refresh_ignores_manifest_only_changes():
+    # The manifest's timestamp changes on every run; only new raw rows should open a PR.
+    text = (REPO / "scripts" / "refresh_daily.sh").read_text()
+    check = text[text.index("No new data") - 300 : text.index("No new data")]
+    assert "data/MANIFEST.md" not in check.split("then")[0].split("if git diff")[-1]
