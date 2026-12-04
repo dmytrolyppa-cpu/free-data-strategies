@@ -7,8 +7,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 110
 target-version = "py312"
-# Finished stage scripts are frozen and not linted; new code in lib/ and tests/ is.
-include = ["lib/**/*.py", "tests/**/*.py"]
+# Everything is linted: lib, tests and scripts.
+include = ["lib/**/*.py", "tests/**/*.py", "scripts/**/*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]

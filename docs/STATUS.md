@@ -17,5 +17,8 @@ As of 2026-12-04. Keep this file short: current state and next step only. Decisi
    - Long/short sleeves, 12% volatility, gross exposure capped at 1.5x.
    - 34 ETFs; 60/40 = 60% SPY and 40% AGG.
    - Test 2015-01 to 2026-10, run once.
-2. Fetchers: Yahoo ETF daily prices (adjusted) and FRED rates (DGS3MO, DGS10, OECD 3-month rates). Then the manifest, `check_data` and a refresh timer.
+2. Fetchers: done 2026-12-04.
+   - Yahoo ETF bars and dividends/splits for all 34 ETFs from their launch, and 10 FRED series.
+   - Checked: total returns rebuilt from close and dividends match published years (SPY 2008 -36.8%, AGG 2008 +7.9%, TLT 2022 -31.2%).
+   - Nightly refresh at 23:47 (`fds-refresh.timer`).
 3. Code: signals, the sleeves, the portfolio, the benchmark and baselines; a point-in-time test. Then the development run, then the test run once.

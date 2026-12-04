@@ -17,6 +17,6 @@ repos:
     rev: v0.8.6
     hooks:
       - id: ruff
-        files: ^(lib|tests)/
+        files: ^(lib|tests|scripts)/
       - id: ruff-format
-        files: ^(lib|tests)/
+        files: ^(lib|tests|scripts)/

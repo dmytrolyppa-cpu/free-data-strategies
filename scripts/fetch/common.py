@@ -9,6 +9,7 @@ take the latest retrieved_at per key.
 
 Standard library only.
 """
+
 import csv
 import datetime as dt
 import hashlib
@@ -43,15 +44,15 @@ def load_env_file(path=ENV_FILE):
         key, value = line.split("=", 1)
         key = key.strip()
         if key.startswith("export "):
-            key = key[len("export "):].strip()
+            key = key[len("export ") :].strip()
         value = value.strip().strip('"').strip("'")
         os.environ.setdefault(key, value)
 
 
 load_env_file()
 
-RETRIES = 3           # extra attempts after the first, for transient errors only
-BACKOFF_SECONDS = 2   # waits 2s, 4s, 8s between attempts
+RETRIES = 3  # extra attempts after the first, for transient errors only
+BACKOFF_SECONDS = 2  # waits 2s, 4s, 8s between attempts
 
 # A run where more than 30% of a source's series fail is treated as failed.
 MIN_SUCCESS_SHARE = 0.7
@@ -76,8 +77,11 @@ def http_get(url, headers=None):
         except Exception as exc:
             if attempt == RETRIES or not _is_transient(exc):
                 raise
-            wait = BACKOFF_SECONDS * 2 ** attempt
-            print(f"  retry {attempt + 1}/{RETRIES} in {wait}s after {type(exc).__name__}: {exc}", file=sys.stderr)
+            wait = BACKOFF_SECONDS * 2**attempt
+            print(
+                f"  retry {attempt + 1}/{RETRIES} in {wait}s after {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
             time.sleep(wait)
 
 
@@ -134,8 +138,37 @@ def append_rows(path, columns, key, rows, retrieved_at, ignore=()):
     return len(to_write)
 
 
-# One line per raw file: source, licence or terms, and what "date" means. Add one with each new file.
-SOURCE_NOTES = {}
+# Raw files and their keys.
+ETF_DIR = RAW / "prices" / "etf_daily"  # one file per ticker: etf_daily/<TICKER>.csv
+ETF_COLUMNS = ["date", "ticker", "open", "high", "low", "close", "volume", "retrieved_at"]
+ETF_KEY = ["date", "ticker"]
+EVENT_FILE = RAW / "prices" / "etf_events.csv"
+EVENT_COLUMNS = ["date", "ticker", "type", "value", "retrieved_at"]
+EVENT_KEY = ["date", "ticker", "type"]
+FRED_FILE = RAW / "rates" / "fred.csv"
+FRED_COLUMNS = ["date", "series", "value", "retrieved_at"]
+FRED_KEY = ["date", "series"]
+
+# One line per raw file: source, terms, and what "date" means. Add one with each new file.
+SOURCE_NOTES = {
+    "prices/etf_daily/<TICKER>.csv": (
+        "Yahoo Finance chart endpoint (unofficial, no key). Daily open, high, low, close and volume "
+        "for the ETFs in configs/universe.yaml. close is split-adjusted, not dividend-adjusted; "
+        "total returns combine it with etf_events.csv. date = trading day in New York; a bar is "
+        "stored only after 16:30 New York time on its day."
+    ),
+    "prices/etf_events.csv": (
+        "Yahoo Finance chart endpoint, events=div|split. type 'div': cash dividend per share "
+        "(split-adjusted) on its ex-date; type 'split': ratio of new to old shares on its date. "
+        "When a split appears, the ticker's full price history is fetched again, so its latest "
+        "stored version is adjusted consistently."
+    ),
+    "rates/fred.csv": (
+        "FRED CSV endpoint (no key): series in configs/fred.yaml. date = observation date; when "
+        "each value may be used is set by the lag in configs/fred.yaml. Revisions are stored as "
+        "new versions."
+    ),
+}
 
 
 def _file_stats(path):
