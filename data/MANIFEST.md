@@ -1,47 +1,47 @@
 # Data manifest
 
-Generated 2026-12-04T16:33:56+00:00 by `scripts/fetch/`. Do not edit by hand.
+Generated 2026-12-05T07:44:24+00:00 by `scripts/fetch/`. Do not edit by hand.
 
 ## Files
 
 | File | Rows | Date range | Last retrieved (UTC) | SHA-256 |
 |---|---|---|---|---|
-| prices/etf_daily/AGG.csv | 5833 | 2003-09-29 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `ef95db830293f294...` |
-| prices/etf_daily/DBC.csv | 5240 | 2006-02-06 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `0251638aa27f92d5...` |
-| prices/etf_daily/EEM.csv | 5949 | 2003-04-14 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `76c2d5f500eea5e8...` |
-| prices/etf_daily/EFA.csv | 6355 | 2001-08-27 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `277b73e8e2f0e09a...` |
-| prices/etf_daily/EMB.csv | 4769 | 2007-12-19 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `f7c1714d1db1a5bf...` |
-| prices/etf_daily/EWJ.csv | 7729 | 1996-03-18 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `3c9b95b559ac1559...` |
-| prices/etf_daily/FXA.csv | 5143 | 2006-06-26 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `93ca72887710b317...` |
-| prices/etf_daily/FXB.csv | 5143 | 2006-06-26 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `73323984f44fda04...` |
-| prices/etf_daily/FXC.csv | 5143 | 2006-06-26 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `dc3756b3b95a9230...` |
-| prices/etf_daily/FXE.csv | 5277 | 2005-12-12 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `aeb267cfb3ef7230...` |
-| prices/etf_daily/FXF.csv | 5143 | 2006-06-26 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `dab72e064d315155...` |
-| prices/etf_daily/FXY.csv | 4984 | 2007-02-13 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `1232a6888e4dcf6e...` |
-| prices/etf_daily/GLD.csv | 5545 | 2004-11-18 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `59dc938fd533f5d2...` |
-| prices/etf_daily/HYG.csv | 4945 | 2007-04-11 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `805fe067b54a2bcc...` |
-| prices/etf_daily/IEF.csv | 6127 | 2002-07-30 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `6914b57ddfb9ad0f...` |
-| prices/etf_daily/IWM.csv | 6670 | 2000-05-26 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `c278170a67895e66...` |
-| prices/etf_daily/LQD.csv | 6127 | 2002-07-30 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `06e55486186976ba...` |
-| prices/etf_daily/SHY.csv | 6127 | 2002-07-30 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `fef30b3d82049ba8...` |
-| prices/etf_daily/SLV.csv | 5183 | 2006-04-28 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `e1896f16f06297be...` |
-| prices/etf_daily/SPY.csv | 8520 | 1993-01-29 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `e339b56fcd1e5406...` |
-| prices/etf_daily/TIP.csv | 5785 | 2003-12-05 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `488e3d1b70702ba6...` |
-| prices/etf_daily/TLT.csv | 6127 | 2002-07-30 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `e96dfe0b619b4db2...` |
-| prices/etf_daily/UUP.csv | 4973 | 2007-03-01 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `a5ba7a3e5a319837...` |
-| prices/etf_daily/VGK.csv | 5469 | 2005-03-10 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `3bbef99d6fe7b2f2...` |
-| prices/etf_daily/VNQ.csv | 5581 | 2004-09-29 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `a4e44b7cc43fbd36...` |
-| prices/etf_daily/XLB.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `e990bb8d52c7cb07...` |
-| prices/etf_daily/XLE.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `db5903c0fe623521...` |
-| prices/etf_daily/XLF.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `426ccbd8aa3de305...` |
-| prices/etf_daily/XLI.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `f29207d9ef71a05c...` |
-| prices/etf_daily/XLK.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `23c97a0c0ae01596...` |
-| prices/etf_daily/XLP.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `70544513d3d41fbe...` |
-| prices/etf_daily/XLU.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `adbd9c5ad4458370...` |
-| prices/etf_daily/XLV.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `2b4c700d995e5a3a...` |
-| prices/etf_daily/XLY.csv | 7030 | 1998-12-22 to 2026-12-03 | 2026-12-04T16:25:38+00:00 | `6c71efd0d3229588...` |
+| prices/etf_daily/AGG.csv | 5834 | 2003-09-29 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `282b34695f756393...` |
+| prices/etf_daily/DBC.csv | 5241 | 2006-02-06 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `befc2d7dec5467a9...` |
+| prices/etf_daily/EEM.csv | 5950 | 2003-04-14 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `48d0ce5c2dd3a7c6...` |
+| prices/etf_daily/EFA.csv | 6356 | 2001-08-27 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `307b85f141fa763f...` |
+| prices/etf_daily/EMB.csv | 4770 | 2007-12-19 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `7473ab01806bcc90...` |
+| prices/etf_daily/EWJ.csv | 7730 | 1996-03-18 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `93da00bc60815100...` |
+| prices/etf_daily/FXA.csv | 5144 | 2006-06-26 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `36c2711f6229a83f...` |
+| prices/etf_daily/FXB.csv | 5144 | 2006-06-26 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `117bf7ecc5280238...` |
+| prices/etf_daily/FXC.csv | 5144 | 2006-06-26 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `b5ceaa361ffb9071...` |
+| prices/etf_daily/FXE.csv | 5278 | 2005-12-12 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `9590727893ee601f...` |
+| prices/etf_daily/FXF.csv | 5144 | 2006-06-26 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `0de57c134ab3c548...` |
+| prices/etf_daily/FXY.csv | 4985 | 2007-02-13 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `6d063a653998a831...` |
+| prices/etf_daily/GLD.csv | 5547 | 2004-11-18 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `d73b8f45adad5ae9...` |
+| prices/etf_daily/HYG.csv | 4946 | 2007-04-11 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `482bea0d7f602e77...` |
+| prices/etf_daily/IEF.csv | 6128 | 2002-07-30 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `2ddccfb28fa62bb1...` |
+| prices/etf_daily/IWM.csv | 6671 | 2000-05-26 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `80ebb49f2a539c51...` |
+| prices/etf_daily/LQD.csv | 6128 | 2002-07-30 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `5c84014cd4e5f09b...` |
+| prices/etf_daily/SHY.csv | 6128 | 2002-07-30 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `5a45613fd53a3f8e...` |
+| prices/etf_daily/SLV.csv | 5185 | 2006-04-28 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `23b91a55b1b5a7ca...` |
+| prices/etf_daily/SPY.csv | 8522 | 1993-01-29 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `90637d90b943a025...` |
+| prices/etf_daily/TIP.csv | 5786 | 2003-12-05 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `c0e865decd1b5f20...` |
+| prices/etf_daily/TLT.csv | 6129 | 2002-07-30 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `b3d15ad5b002d39e...` |
+| prices/etf_daily/UUP.csv | 4974 | 2007-03-01 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `96b97c244556de49...` |
+| prices/etf_daily/VGK.csv | 5470 | 2005-03-10 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `c1618af72c4150ae...` |
+| prices/etf_daily/VNQ.csv | 5582 | 2004-09-29 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `501b4605b75377a5...` |
+| prices/etf_daily/XLB.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `b21744256565f9a2...` |
+| prices/etf_daily/XLE.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `55c3d83cdc391501...` |
+| prices/etf_daily/XLF.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `08b7229aa578fcd6...` |
+| prices/etf_daily/XLI.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `a3290fd97153a8f9...` |
+| prices/etf_daily/XLK.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `9bee18d6449dd5ac...` |
+| prices/etf_daily/XLP.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `a7dd1f0779ce112e...` |
+| prices/etf_daily/XLU.csv | 7032 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `c86ae034ee1ebe42...` |
+| prices/etf_daily/XLV.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `223048937701e9e3...` |
+| prices/etf_daily/XLY.csv | 7031 | 1998-12-22 to 2026-12-04 | 2026-12-05T07:43:47+00:00 | `93e7931367a00833...` |
 | prices/etf_events.csv | 4238 | 1993-03-19 to 2026-11-02 | 2026-12-04T16:25:38+00:00 | `dd64de03d7c40cc4...` |
-| rates/fred.csv | 32669 | 1956-01-01 to 2026-12-02 | 2026-12-04T16:22:56+00:00 | `9e51394e2a47a3a6...` |
+| rates/fred.csv | 32671 | 1956-01-01 to 2026-12-03 | 2026-12-05T07:44:15+00:00 | `3afe27b745924527...` |
 
 ## Sources
 
@@ -53,205 +53,205 @@ Generated 2026-12-04T16:33:56+00:00 by `scripts/fetch/`. Do not edit by hand.
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| AGG | 5833 | 2003-09-29 | 2026-12-03 |
+| AGG | 5834 | 2003-09-29 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/DBC.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| DBC | 5240 | 2006-02-06 | 2026-12-03 |
+| DBC | 5241 | 2006-02-06 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/EEM.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| EEM | 5949 | 2003-04-14 | 2026-12-03 |
+| EEM | 5950 | 2003-04-14 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/EFA.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| EFA | 6355 | 2001-08-27 | 2026-12-03 |
+| EFA | 6356 | 2001-08-27 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/EMB.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| EMB | 4769 | 2007-12-19 | 2026-12-03 |
+| EMB | 4770 | 2007-12-19 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/EWJ.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| EWJ | 7729 | 1996-03-18 | 2026-12-03 |
+| EWJ | 7730 | 1996-03-18 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/FXA.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| FXA | 5143 | 2006-06-26 | 2026-12-03 |
+| FXA | 5144 | 2006-06-26 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/FXB.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| FXB | 5143 | 2006-06-26 | 2026-12-03 |
+| FXB | 5144 | 2006-06-26 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/FXC.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| FXC | 5143 | 2006-06-26 | 2026-12-03 |
+| FXC | 5144 | 2006-06-26 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/FXE.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| FXE | 5277 | 2005-12-12 | 2026-12-03 |
+| FXE | 5278 | 2005-12-12 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/FXF.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| FXF | 5143 | 2006-06-26 | 2026-12-03 |
+| FXF | 5144 | 2006-06-26 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/FXY.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| FXY | 4984 | 2007-02-13 | 2026-12-03 |
+| FXY | 4985 | 2007-02-13 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/GLD.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| GLD | 5545 | 2004-11-18 | 2026-12-03 |
+| GLD | 5547 | 2004-11-18 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/HYG.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| HYG | 4945 | 2007-04-11 | 2026-12-03 |
+| HYG | 4946 | 2007-04-11 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/IEF.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| IEF | 6127 | 2002-07-30 | 2026-12-03 |
+| IEF | 6128 | 2002-07-30 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/IWM.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| IWM | 6670 | 2000-05-26 | 2026-12-03 |
+| IWM | 6671 | 2000-05-26 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/LQD.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| LQD | 6127 | 2002-07-30 | 2026-12-03 |
+| LQD | 6128 | 2002-07-30 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/SHY.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| SHY | 6127 | 2002-07-30 | 2026-12-03 |
+| SHY | 6128 | 2002-07-30 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/SLV.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| SLV | 5183 | 2006-04-28 | 2026-12-03 |
+| SLV | 5185 | 2006-04-28 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/SPY.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| SPY | 8520 | 1993-01-29 | 2026-12-03 |
+| SPY | 8522 | 1993-01-29 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/TIP.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| TIP | 5785 | 2003-12-05 | 2026-12-03 |
+| TIP | 5786 | 2003-12-05 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/TLT.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| TLT | 6127 | 2002-07-30 | 2026-12-03 |
+| TLT | 6129 | 2002-07-30 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/UUP.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| UUP | 4973 | 2007-03-01 | 2026-12-03 |
+| UUP | 4974 | 2007-03-01 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/VGK.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| VGK | 5469 | 2005-03-10 | 2026-12-03 |
+| VGK | 5470 | 2005-03-10 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/VNQ.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| VNQ | 5581 | 2004-09-29 | 2026-12-03 |
+| VNQ | 5582 | 2004-09-29 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLB.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLB | 7030 | 1998-12-22 | 2026-12-03 |
+| XLB | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLE.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLE | 7030 | 1998-12-22 | 2026-12-03 |
+| XLE | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLF.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLF | 7030 | 1998-12-22 | 2026-12-03 |
+| XLF | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLI.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLI | 7030 | 1998-12-22 | 2026-12-03 |
+| XLI | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLK.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLK | 7030 | 1998-12-22 | 2026-12-03 |
+| XLK | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLP.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLP | 7030 | 1998-12-22 | 2026-12-03 |
+| XLP | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLU.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLU | 7030 | 1998-12-22 | 2026-12-03 |
+| XLU | 7032 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLV.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLV | 7030 | 1998-12-22 | 2026-12-03 |
+| XLV | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_daily/XLY.csv
 
 | ticker | Rows | First | Last |
 |---|---|---|---|
-| XLY | 7030 | 1998-12-22 | 2026-12-03 |
+| XLY | 7031 | 1998-12-22 | 2026-12-04 |
 
 ## Coverage: prices/etf_events.csv
 
@@ -294,8 +294,8 @@ Generated 2026-12-04T16:33:56+00:00 by `scripts/fetch/`. Do not edit by hand.
 
 | series | Rows | First | Last |
 |---|---|---|---|
-| DGS10 | 16214 | 1962-01-02 | 2026-12-02 |
-| DGS3MO | 11312 | 1981-09-01 | 2026-12-02 |
+| DGS10 | 16215 | 1962-01-02 | 2026-12-03 |
+| DGS3MO | 11313 | 1981-09-01 | 2026-12-03 |
 | IR3TIB01AUM156N | 706 | 1968-01-01 | 2026-10-01 |
 | IR3TIB01CAM156N | 850 | 1956-01-01 | 2026-10-01 |
 | IR3TIB01CHM156N | 328 | 1999-07-01 | 2026-10-01 |
