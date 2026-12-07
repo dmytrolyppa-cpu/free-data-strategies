@@ -36,7 +36,8 @@ Trials logged in this repo: 36 variants over three runs. Deflated Sharpe ratio o
 - **A crisis hedge, at a price.** Trend made money in 2008 and 2022. As an overlay (60/40 + 0.5 × v2) it cut the test-period drawdown from -20% to -14%, at about 1 point of return a year. That is an insurance decision, not an edge, and it was not a pre-registered test.
 
 ## What is still open
-- **The steel forward ledger:** HAR-X, HAR, the HRC-tilted basket and the HRC lead. The first forecasts, for 2027-01, are due by 2026-12-31. These months are the only clean test left for the steel effects.
+- **The steel forward ledger:** not pursued (decision 2026-12-07). The steel effects stay unconfirmed.
+- **Shared data:** all live data now sits in the `market-data` repository, refreshed nightly by GitHub Actions, for any future project.
 - **Insider buying (next, in a separate session).** Open-market purchases by company insiders, from SEC Form 4 filings (free).
   - It is cross-sectional and event-based, so it has far more independent observations, and therefore power, than monthly asset-class signals.
   - The hard problems:

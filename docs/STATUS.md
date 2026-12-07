@@ -5,7 +5,7 @@ As of 2026-12-07. Keep this file short: current state and next step only. Decisi
 ## Where things stand
 - **Repo set up 2026-12-04** like `steel-share-price`: rules, hooks, CI (`check_data`, `tests` required), branch protection, `lib/` with tests.
 - **Data:** 34 ETFs (Yahoo split-adjusted closes, plus dividends and splits) and 10 FRED series, from launch. Total returns checked against published years: SPY 2008 -36.8%, AGG 2008 +7.9%, TLT 2022 -31.2%.
-  - The nightly refresh runs on weekdays at 23:47 (`fds-refresh.timer`, lingering on). It opens a PR only when raw data changed.
+  - **Frozen since 2026-12-07** (data retrieved up to 2026-12-05): it is the evidence behind portfolio v1 and v2. The fetchers and the nightly refresh moved to the shared repository `market-data` (GitHub Actions); the laptop timer is retired.
 - **Portfolio v1** (`prereg/portfolio_v1.md`, with an implementation Amendment):
   - Code: `lib/` (returns, pit, strategies, backtest, sleeves, stats) and `scripts/analysis/portfolio_v1.py`. 69 tests pass, including a point-in-time test shown to catch lag errors.
   - **Development run 1 (2005-2014), trial 1: the portfolio fails.**
@@ -14,7 +14,7 @@ As of 2026-12-07. Keep this file short: current state and next step only. Decisi
     - Causes: the 1.5x gross cap binds every month, and 1/σ weights fill the book with short Treasuries (IEF and SHY take 0.56 of the gross), so the book runs at 4.5% volatility instead of 12%. Turnover of 9.8x a year costs 1.0% a year. Momentum crashed in 2009.
     - Details: `docs/findings/portfolio_v1_development.md`.
   - v1 stops here: its test (2015-01 to 2026-10) was not run.
-- **Background:** `steel-share-price` found no reliable edge in steel stocks. Its forward ledger (HRC lead, HAR-X) continues there; its first forecasts are due by 2026-12-31.
+- **Background:** `steel-share-price` found no reliable edge in steel stocks. Its study is closed; no forward ledger (decision 2026-12-07).
 
 ## Portfolio v2 (decided 2026-12-07)
 - v1 stops at development; its test was not run. Decisions: `docs/DECISIONS.md` (2026-12-07).
@@ -28,5 +28,4 @@ As of 2026-12-07. Keep this file short: current state and next step only. Decisi
 - **Conclusion of both programs:** `docs/findings/conclusion_2026-12.md`. No edge survived an honest test so far.
 
 ## Next steps
-1. Insider buying (SEC Form 4) in a separate session: `/new-stage` design and decisions first, then `/prereg`; no code or results before the pre-registration is shipped.
-2. Steel forward ledger: the 2027-01 forecasts are due by 2026-12-31 (in `steel-share-price`).
+1. Insider buying (SEC Form 4) in a separate session: `/new-stage` design and decisions first, then `/prereg`; no code or results before the pre-registration is shipped. Its data goes into `market-data` as new datasets.
