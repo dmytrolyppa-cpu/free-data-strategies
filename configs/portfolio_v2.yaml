@@ -1,0 +1,47 @@
+# Portfolio v2 settings (prereg/portfolio_v2.md). Fixed by the pre-registration; changes need an Amendment.
+universe: configs/universe.yaml      # the 34 ETFs of v1 (data); only the ETFs in `classes` are traded
+periods:
+  development: {first: "2005-01", last: "2014-12"}
+  test: {first: "2015-01", last: "2026-11"}   # run once, only with --test
+first_signal: "2004-12"        # first signal month (its trade date opens 2005-01)
+days_per_year: 252
+eligibility_months: 13         # an ETF enters once its first close is 13 months before the signal date
+vol_days: 126                  # sigma_i: annualised std of the past 126 daily returns
+cov_days: 252                  # covariance for volatility scaling
+trend: {horizons: [12]}        # signal = mean of sign(e_h) over these horizons; v2: the 12-month sign
+classes:                       # six asset classes; SHY and AGG are not traded (AGG stays in the benchmark)
+  us_equity: [SPY, IWM, XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+  intl_equity: [EFA, EEM, EWJ, VGK]
+  treasury: [IEF, TLT, TIP]
+  credit: [LQD, HYG, EMB]
+  real_asset: [GLD, SLV, DBC, VNQ]
+  currency: [FXE, FXY, FXB, FXA, FXC, FXF, UUP]
+target_vol: 0.08
+gross_cap: 1.5
+band: 0.0025                   # no-trade band, fraction of NAV
+cost_bps: 10
+cost_bps_reported: [0, 25]
+borrow_spread: 0.015
+short_fee: 0.01
+alpha_nw_lags: 3
+benchmark: {SPY: 0.6, AGG: 0.4}
+placebo: {n: 200, seed: 20261207, quantile: 0.95}
+robustness:                    # exploratory; reported, never chosen from
+  blend_horizons: [1, 3, 12]
+  seven_classes:               # US sectors as their own class
+    us_equity: [SPY, IWM]
+    us_sector: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+  target_vol: 0.10
+prior_tracks: [portfolio_v1]   # their logged variants count in the deflated Sharpe ratio
+spa: {reps: 1000, block_size: 6, seed: 20261207}
+subperiods:
+  development:
+    "2005-2007": ["2005-01", "2007-12"]
+    "2008-2009": ["2008-01", "2009-12"]
+    "2010-2014": ["2010-01", "2014-12"]
+    "without 2008": ["2005-01", "2014-12", "2008"]
+  test:
+    "2015-2019": ["2015-01", "2019-12"]
+    "2020-2021": ["2020-01", "2021-12"]
+    "2022-2026": ["2022-01", "2026-11"]
+    "without 2022": ["2015-01", "2026-11", "2022"]
