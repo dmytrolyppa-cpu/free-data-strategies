@@ -22,7 +22,6 @@ As of 2026-12-07. Keep this file short: current state and next step only. Decisi
 - Pre-registration: `prereg/portfolio_v2.md` (test 2015-01 to 2026-11, run once).
 
 ## Next steps
-1. Ship `prereg/portfolio_v2.md` on its own (`prereg: portfolio v2`), merged with a merge commit.
-2. Then code: v2 book in `lib/` with tests (class weights, band, eligibility, point in time), `configs/portfolio_v2.yaml`, `scripts/analysis/portfolio_v2.py`. An implementation Amendment before the first run, as in v1.
-3. Development run with `log_trial` (at most 3 runs, bug fixes only).
-4. The test, once, with `--test`, only after the user says go.
+1. Done 2026-12-07: prereg shipped (#8); v2 code with tests (`lib/trend_v2.py`, `configs/portfolio_v2.yaml`, `scripts/analysis/portfolio_v2.py`) and the implementation Amendment, checked on synthetic data only.
+2. Development run on the laptop (needs `arch` from `requirements-analysis.txt`): `python3 scripts/analysis/portfolio_v2.py`, then commit `experiments/trials.csv` and a findings note through a PR. At most 3 runs, bug fixes only.
+3. The test, once, with `--test`, only after the user says go.
