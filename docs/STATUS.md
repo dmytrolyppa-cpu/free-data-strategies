@@ -19,9 +19,15 @@ As of 2026-12-07. Keep this file short: current state and next step only. Decisi
 ## Portfolio v2 (decided 2026-12-07)
 - v1 stops at development; its test was not run. Decisions: `docs/DECISIONS.md` (2026-12-07).
 - v2 = one slow trend book: sign of the 12-month excess return, equal risk across six asset classes, no SHY or AGG, 8% volatility with the 1.5x cap, no-trade band 0.25% of NAV.
-- Pre-registration: `prereg/portfolio_v2.md` (test 2015-01 to 2026-11, run once).
+- Pre-registration: `prereg/portfolio_v2.md` (test 2015-01 to 2026-11, run once), with an implementation Amendment.
+- **Development run (2005-2014), 2026-12-07: "consistent but unproven".**
+  - Alpha +2.5% a year (t 1.15, p 0.12); Sharpe 0.35, vs 0.61 for 60/40 and 0.40 for the no-signal baseline; max drawdown -8.7%.
+  - Turnover 5.0x a year (v1: 9.8x); realised volatility 6.2%; the cap binds in 71% of months.
+  - Placebos passed (98% and 100%). Deflated Sharpe ratio 0.49 over 25 trials.
+  - The alpha comes from 2008; without 2008 it is 0.0%. These numbers flatter v2 (designed after v1's development run).
+  - Details: `docs/findings/portfolio_v2_development.md`.
 
 ## Next steps
-1. Done 2026-12-07: prereg shipped (#8); v2 code with tests (`lib/trend_v2.py`, `configs/portfolio_v2.yaml`, `scripts/analysis/portfolio_v2.py`) and the implementation Amendment, checked on synthetic data only.
-2. Development run on the laptop (needs `arch` from `requirements-analysis.txt`): `python3 scripts/analysis/portfolio_v2.py`, then commit `experiments/trials.csv` and a findings note through a PR. At most 3 runs, bug fixes only.
-3. The test, once, with `--test`, only after the user says go.
+1. The test, once: `python3 scripts/analysis/portfolio_v2.py --test`, only after the user says go. No further development run is planned (no bug found).
+2. Then `docs/findings/portfolio_v2.md`, the used holdout recorded in `CLAUDE.md` and `docs/RESEARCH_PROTOCOL.md`, and the decision rule's follow-up (paper trading or stop).
+3. Steel forward ledger: the 2027-01 forecasts are due by 2026-12-31 (in `steel-share-price`).
