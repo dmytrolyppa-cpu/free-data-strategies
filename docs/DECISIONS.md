@@ -2,6 +2,19 @@
 
 Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
 
+## 2026-12-07: insider_v1 design (SEC Form 4 insider purchases)
+- New track `insider_v1` in this repository, not a new repo: same protocol, trial log and CI. The scope widens from ETF sleeves to event-driven single-stock signals from free data.
+- Primary signal: open-market purchases (code P) by officers or directors, at least $25,000 per issuer and filing date. Excluded: routine insiders (Cohen-Malloy-Pomorski, from 2009) and flagged 10b5-1 trades (from 2023). Clusters, large-vs-holdings and CEO/CFO-only are secondaries.
+- Holding period 126 trading days. Entry at the close of the first trading day after the filing date, which is always after EDGAR acceptance.
+- Periods: development 2006-2015; test 2016-01 to 2026-09 (10.75 years), run once on the user's go.
+- Default rules, stated not asked:
+  - price ≥ $2 and 60-day median dollar volume ≥ $1M;
+  - costs 25/50/75 bps per side by dollar-volume bucket;
+  - Carhart alpha on the monthly calendar-time portfolio;
+  - a coverage gate and a power gate before any return is computed;
+  - event-stock prices only, with French size deciles as the survivor-free benchmark.
+- Data work goes into `market-data` as new datasets after the pre-registration is merged (`prereg/insider_v1.md`).
+
 ## 2026-12-07: data moved to market-data
 - Live data, fetchers and the nightly refresh moved to the shared repository `market-data` (GitHub Actions); this repo's raw files were imported there byte for byte (`market-data/validate/imports.yaml`).
 - `data/raw/` here is frozen as the evidence behind portfolio v1 and v2 (last retrieval 2026-12-05). The fetchers, `refresh_daily.sh` and the `fds-refresh` timer are retired.
