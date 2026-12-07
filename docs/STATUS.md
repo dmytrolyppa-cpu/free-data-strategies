@@ -20,14 +20,13 @@ As of 2026-12-07. Keep this file short: current state and next step only. Decisi
 - v1 stops at development; its test was not run. Decisions: `docs/DECISIONS.md` (2026-12-07).
 - v2 = one slow trend book: sign of the 12-month excess return, equal risk across six asset classes, no SHY or AGG, 8% volatility with the 1.5x cap, no-trade band 0.25% of NAV.
 - Pre-registration: `prereg/portfolio_v2.md` (test 2015-01 to 2026-11, run once), with an implementation Amendment.
-- **Development run (2005-2014), 2026-12-07: "consistent but unproven".**
-  - Alpha +2.5% a year (t 1.15, p 0.12); Sharpe 0.35, vs 0.61 for 60/40 and 0.40 for the no-signal baseline; max drawdown -8.7%.
-  - Turnover 5.0x a year (v1: 9.8x); realised volatility 6.2%; the cap binds in 71% of months.
-  - Placebos passed (98% and 100%). Deflated Sharpe ratio 0.49 over 25 trials.
-  - The alpha comes from 2008; without 2008 it is 0.0%. These numbers flatter v2 (designed after v1's development run).
-  - Details: `docs/findings/portfolio_v2_development.md`.
+- Development (2005-2014): "consistent but unproven" (alpha +2.5% a year, t 1.15; zero without 2008). `docs/findings/portfolio_v2_development.md`.
+- **Test (2015-01 to 2026-11), run once 2026-12-07: not supported.**
+  - Alpha -1.4% a year (t -0.75); Sharpe -0.34, vs 0.68 for 60/40 and 0.12 for the no-signal baseline; max drawdown -16.4% vs -20.0%.
+  - Hedged 2022 (+5.8% vs -17.6% for 60/40), but without 2022 the alpha is -3.3% a year. Lost 7.5% in 2020.
+  - The ETF trend design stops; no paper trading. 2015-2026 is used for trend designs. `docs/findings/portfolio_v2.md`.
+- **Conclusion of both programs:** `docs/findings/conclusion_2026-12.md`. No edge survived an honest test so far.
 
 ## Next steps
-1. The test, once: `python3 scripts/analysis/portfolio_v2.py --test`, only after the user says go. No further development run is planned (no bug found).
-2. Then `docs/findings/portfolio_v2.md`, the used holdout recorded in `CLAUDE.md` and `docs/RESEARCH_PROTOCOL.md`, and the decision rule's follow-up (paper trading or stop).
-3. Steel forward ledger: the 2027-01 forecasts are due by 2026-12-31 (in `steel-share-price`).
+1. Insider buying (SEC Form 4) in a separate session: `/new-stage` design and decisions first, then `/prereg`; no code or results before the pre-registration is shipped.
+2. Steel forward ledger: the 2027-01 forecasts are due by 2026-12-31 (in `steel-share-price`).
