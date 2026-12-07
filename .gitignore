@@ -19,6 +19,8 @@ data/processed/*
 # Personal Claude Code files
 CLAUDE.local.md
 .claude/settings.local.json
+# Files the Claude desktop app saves into the folder (an untracked file stops the nightly refresh)
+Claude outputs/
 
 # Tool caches
 .pytest_cache/
