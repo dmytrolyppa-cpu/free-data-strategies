@@ -52,7 +52,7 @@ By the decision rule this would read **"consistent but unproven"**: the alpha is
    - Seven classes: alpha +2.9%, t 1.30.
 
    Switching to either now would be a design choice made on development data. That needs a new pre-registration, and it would use up more of this period's honesty.
-4. **The trial row has `dirty` = 1:** the laptop's working tree had uncommitted or untracked files when the run started. The code commit (5f2e839) and the config hash (bc2cca2e9c3c, the committed `configs/portfolio_v2.yaml`) match. Which file was dirty is to be checked with `git status`.
+4. **The trial row has `dirty` = 1:** the laptop's working tree had uncommitted or untracked files when the run started. The code commit (5f2e839) and the config hash (bc2cca2e9c3c, the committed `configs/portfolio_v2.yaml`) match. The dirty file was an untracked `Claude outputs/portfolio_v2.md`: a copy of `prereg/portfolio_v2.md`, byte for byte, saved by the Claude desktop app at 10:55 (the run started at 10:57). It does not affect the run. `Claude outputs/` is now in `.gitignore`.
 
 ## Data checks
 - 120 months, no missing monthly values.
