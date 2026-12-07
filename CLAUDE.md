@@ -1,6 +1,6 @@
 # free-data-strategies: instructions for Claude
 
-Can free data, a laptop and AI produce a good enough trading strategy? The task: a portfolio of independent, rules-based strategies ("sleeves") that together beat a 60/40 portfolio with acceptable risk, using free data only. Leverage up to 1.5x. First sleeves: trend, cross-asset relative momentum, carry and term structure, on liquid US-listed ETFs. Lessons and shared code come from the sister repo `steel-share-price` (steel equities: no reliable edge found).
+Can free data, a laptop and AI produce a good enough trading strategy? The task: a portfolio of independent, rules-based strategies ("sleeves") that together beat a 60/40 portfolio with acceptable risk, using free data only. Leverage up to 1.5x. First sleeves: trend, cross-asset relative momentum, carry and term structure, on liquid US-listed ETFs. Lessons and shared code come from the sister repo `steel-share-price` (steel equities: no reliable edge found). Since 2026-12-07 the repo also covers event-driven single-stock signals from free data. The first is track `insider_v1` (SEC Form 4 insider purchases, `prereg/insider_v1.md`).
 
 @docs/STATUS.md
 @docs/RESEARCH_PROTOCOL.md
