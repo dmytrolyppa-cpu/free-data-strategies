@@ -3,10 +3,9 @@
 
 - .env: keys live there and are never read or written by Claude.
 - .git/: git's own files.
-- data/raw/: append-only; only the fetch scripts write it (append_rows in common.py).
+- data/raw/: frozen since 2026-12-05 (live data lives in the market-data repository).
 
 Exit code 2 blocks the tool call and sends the message on stderr back to Claude.
-Fetch scripts run through Bash are not affected.
 """
 
 import json
@@ -17,7 +16,7 @@ from pathlib import Path
 PROTECTED = [
     (".env", "keys live in .env; Claude never reads or writes it"),
     (".git/", "git's own files"),
-    ("data/raw/", "raw data is append-only; only the fetch scripts write it"),
+    ("data/raw/", "raw data is frozen; new data comes from market-data"),
 ]
 
 

@@ -15,22 +15,24 @@ def test_claude_md_stays_short():
     assert len((REPO / "CLAUDE.md").read_text().splitlines()) < 200
 
 
-def test_refresh_waits_before_watching_checks():
-    # Without the pause, `gh pr checks --watch` can find no check yet and the merge is skipped.
-    script = REPO / "scripts" / "refresh_daily.sh"
-    if not script.exists():
-        return
-    text = script.read_text()
-    assert "sleep 30" in text[: text.index("gh pr checks")]
-
-
 def test_raw_data_is_protected_from_claude():
     settings = (REPO / ".claude" / "settings.json").read_text()
     assert "Edit(/data/raw/**)" in settings and "Read(/.env)" in settings
 
 
-def test_refresh_ignores_manifest_only_changes():
-    # The manifest's timestamp changes on every run; only new raw rows should open a PR.
-    text = (REPO / "scripts" / "refresh_daily.sh").read_text()
-    check = text[text.index("No new data") - 300 : text.index("No new data")]
-    assert "data/MANIFEST.md" not in check.split("then")[0].split("if git diff")[-1]
+FROZEN_AT = "2026-12-05T23:59:59"  # the last data retrieved before the move to market-data
+
+
+def test_raw_data_is_frozen():
+    # No new raw rows: live data comes from market-data. The append-only check in
+    # scripts/validate/check_data.py already rejects edits to existing rows.
+    import csv
+
+    for p in sorted((REPO / "data" / "raw").rglob("*.csv")):
+        with open(p, newline="", encoding="utf-8") as f:
+            last = max((r["retrieved_at"] for r in csv.DictReader(f)), default="")
+        assert last <= FROZEN_AT, f"{p.name}: rows retrieved after the freeze"
+
+
+def test_no_fetchers_or_refresh_left():
+    assert not (REPO / "scripts" / "fetch").exists() and not (REPO / "scripts" / "refresh_daily.sh").exists()

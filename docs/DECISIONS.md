@@ -2,6 +2,11 @@
 
 Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
 
+## 2026-12-07: data moved to market-data
+- Live data, fetchers and the nightly refresh moved to the shared repository `market-data` (GitHub Actions); this repo's raw files were imported there byte for byte (`market-data/validate/imports.yaml`).
+- `data/raw/` here is frozen as the evidence behind portfolio v1 and v2 (last retrieval 2026-12-05). The fetchers, `refresh_daily.sh` and the `fds-refresh` timer are retired.
+- No forward ledger for the steel study (user); the 2027-01 forecasts are not made.
+
 ## 2026-12-07: portfolio v2 test and conclusion
 - The user said go; the v2 test (2015-01 to 2026-11) was run once: not supported (alpha -1.4% a year, t -0.75). The ETF trend design stops; no paper trading. 2015-2026 is used for trend designs.
 - Program conclusion written (`docs/findings/conclusion_2026-12.md`). Next research line: insider buying from SEC Form 4, in a separate session with its own design and pre-registration.
