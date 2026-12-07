@@ -1,6 +1,6 @@
 # Status
 
-As of 2026-12-04 (end of session). Keep this file short: current state and next step only. Decisions go in `docs/DECISIONS.md`, results in `docs/findings/`.
+As of 2026-12-07. Keep this file short: current state and next step only. Decisions go in `docs/DECISIONS.md`, results in `docs/findings/`.
 
 ## Where things stand
 - **Repo set up 2026-12-04** like `steel-share-price`: rules, hooks, CI (`check_data`, `tests` required), branch protection, `lib/` with tests.
@@ -13,20 +13,16 @@ As of 2026-12-04 (end of session). Keep this file short: current state and next 
     - Only the trend sleeve is positive: +2.2% a year, t 0.92, correlation -0.24 with 60/40.
     - Causes: the 1.5x gross cap binds every month, and 1/σ weights fill the book with short Treasuries (IEF and SHY take 0.56 of the gross), so the book runs at 4.5% volatility instead of 12%. Turnover of 9.8x a year costs 1.0% a year. Momentum crashed in 2009.
     - Details: `docs/findings/portfolio_v1_development.md`.
-  - **The test period 2015-01 to 2026-10 is untouched.**
+  - v1 stops here: its test (2015-01 to 2026-10) was not run.
 - **Background:** `steel-share-price` found no reliable edge in steel stocks. Its forward ledger (HRC lead, HAR-X) continues there; its first forecasts are due by 2026-12-31.
 
-## Decision pending (user), first thing next session
-1. **Run the registered v1 test once anyway.** It would most likely say "not supported", and it would use up 2015-2026 as a test period for any later design.
-2. **Stop v1 at development and write `prereg/portfolio_v2.md` (Claude's recommendation).** It would fix the design flaws found in development. Candidates:
-   - no SHY, and no 1/σ tilt that fills the cap with short bonds (for example equal risk per asset class);
-   - only the slower 12-month trend signal;
-   - trend as the core sleeve;
-   - a cap that fits the volatility target.
+## Portfolio v2 (decided 2026-12-07)
+- v1 stops at development; its test was not run. Decisions: `docs/DECISIONS.md` (2026-12-07).
+- v2 = one slow trend book: sign of the 12-month excess return, equal risk across six asset classes, no SHY or AGG, 8% volatility with the 1.5x cap, no-trade band 0.25% of NAV.
+- Pre-registration: `prereg/portfolio_v2.md` (test 2015-01 to 2026-11, run once).
 
-   Caveat: v2 is designed after seeing 2005-2014, so its development numbers will flatter it. The untouched test period keeps it honest. All v1 trials count in the deflated Sharpe ratio.
-
-## Next steps after the decision
-- For v2: `/new-stage` design (ask only the decisions that matter), then `/prereg`, then code changes in `lib/` with tests, then a development run with `log_trial`.
-- Only after that: the test, once, with `--test`, after the user says go.
-- Record the decision in `docs/DECISIONS.md`.
+## Next steps
+1. Ship `prereg/portfolio_v2.md` on its own (`prereg: portfolio v2`), merged with a merge commit.
+2. Then code: v2 book in `lib/` with tests (class weights, band, eligibility, point in time), `configs/portfolio_v2.yaml`, `scripts/analysis/portfolio_v2.py`. An implementation Amendment before the first run, as in v1.
+3. Development run with `log_trial` (at most 3 runs, bug fixes only).
+4. The test, once, with `--test`, only after the user says go.

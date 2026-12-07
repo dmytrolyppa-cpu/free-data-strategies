@@ -2,6 +2,14 @@
 
 Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
 
+## 2026-12-07: portfolio v2
+- Portfolio v1 stops at development. Its test was not run, so 2015-2026 stays untouched for v2 (`prereg/portfolio_v2.md`).
+- v2 primary test: trend only. Momentum and carry are not run in v2, in development or in the test.
+- v2 trend signal: the sign of the 12-month excess return over T-bills.
+- v2 weights: equal stand-alone risk across six asset classes (US equity with the sectors, international equity, Treasuries, credit, real assets, currencies), then equal risk per ETF inside each class. SHY and AGG are not traded; AGG stays in the benchmark.
+- v2 sizing: 8% volatility target with the 1.5x gross cap (proportional shrink). σ over 126 days; no-trade band of 0.25% of NAV per ETF.
+- v2 test period: 2015-01 to 2026-11, run once, only when the user says go.
+
 ## 2026-12-04: program start
 - Portfolio v1 development run 1 failed (alpha -0.6% a year). The test period was not run; the user will choose between running the v1 test and a v2 pre-registration (pending).
 - Raw ETF prices: Yahoo daily bars with split-adjusted close (not Yahoo's dividend-adjusted adj_close, which restates the whole history at every dividend), plus a file of dividends and splits; total returns are built from both. One file per ticker (`data/raw/prices/etf_daily/<TICKER>.csv`). A split triggers a full re-fetch of that ticker.
