@@ -133,4 +133,41 @@ So v2's development numbers will flatter it. Only the test period can judge it. 
 - **Development runs allowed:** at most 3 logged runs that change anything, for bug fixes only. The parameters above are fixed.
 
 ## Amendments
-- (none yet)
+
+### 2026-12-07: implementation details, before the first development run
+This was committed after the code (`lib/trend_v2.py`, `configs/portfolio_v2.yaml`, `scripts/analysis/portfolio_v2.py`, and two optional arguments added to `lib/backtest.simulate`) and before any v2 run on real prices. None of these details changes a rule above. They fix the choices the text left open. The code was checked on synthetic random-walk data only.
+1. **Shared with v1:**
+   - total returns, trading calendar (SPY's dates) and T-bill: v1 Amendments 1-2;
+   - eligibility: v1 Amendment 3;
+   - signal and trade dates, the start of each simulation, monthly results, Sharpe and drawdown: v1 Amendment 7;
+   - costs, cash, borrowing and short fees: v1 Amendment 6.
+
+   The development run cuts all data after 2014-12-31 before computing anything. The test run cuts all data after 2026-11-30.
+2. **Covariance:** pairwise over the past 252 trading days, with at least 126 common days per pair.
+3. **Class counts:**
+   - n_c counts the ETFs of class c that are traded, eligible, have a signal (a signal of 0 counts) and have σ > 0.
+   - C_t counts the classes with at least one such ETF.
+4. **No-trade band:** applied in the simulation on each trade date, against the drifted weights.
+   - A non-zero target within 0.25% of NAV of the drifted weight keeps the drifted weight, even if the target has the other sign.
+   - A zero target always closes the position.
+   - Because kept weights drift, gross exposure can sit slightly above 1.5 between rebalances. The reported maximum gross shows by how much.
+   - The band applies to the primary book, the no-signal baseline and every variant except "no no-trade band". It does not apply to the 60/40.
+   - Costs are 10 bps × Σ|w_traded − w_drifted|, as in v1.
+5. **Long-only version:** shorts are set to 0 after scaling and the cap, before the band, with no rescaling.
+6. **Return contribution by class:** the sum over the period's days of the drifted weight × the day's return, per class, per year. It is gross: before costs, financing and short fees.
+7. **Placebos:**
+   - Placebo 1 permutes whole signal rows over the period's signal months.
+   - Placebo 4 uses v1's procedure (`lib.sleeves.random_like`): values are drawn from the signal's pooled distribution, which is ±1, plus 0 if any e_12 is exactly 0. Each ETF keeps last month's value or redraws, with a redraw probability set so the expected monthly change rate equals the real signal's.
+   - In both placebos, signals of ETFs not eligible in the target month are dropped.
+8. **Exploratory variants:**
+   - "Seven classes" moves XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV and XLY into a US-sector class, leaving SPY and IWM as US equity.
+   - The 1/3/12 blend uses values −1, −1/3, 1/3 or 1, as in v1.
+9. **Variants per run:** 11 are logged, each with its own monthly returns:
+   - the portfolio and the no-signal baseline;
+   - costs at 0 and 25 bps;
+   - the unlevered version, the long-only version and the overlay;
+   - the four exploratory variants.
+
+   The deflated Sharpe ratio's number of trials = the sum of `n_variants` over the logged runs of `portfolio_v1` and `portfolio_v2` before this run, plus this run's 11.
+10. **Run once:** `--test` refuses to run if `experiments/trials.csv` already holds a test row for `portfolio_v2`.
+11. **Outputs:** `data/processed/portfolio_v2/<period>/` holds `summary.md`, `monthly.csv`, `errors.txt` and `weights.csv`. `weights.csv` has the target weights before the band.
