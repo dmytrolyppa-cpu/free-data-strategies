@@ -18,7 +18,7 @@ Can free data, a laptop and AI produce a good enough trading strategy? The task:
 3. **`main` is protected** (checks `check_data` and `tests` required). Every change goes on a branch with a pull request (`/ship-pr`). Wait 30 seconds (`sleep 30`) before `gh pr checks --watch`. Never force-push. Merge with a merge commit when commit order or SHAs are evidence (pre-registration, trial log).
 4. **Never end a session with uncommitted changes.** The 23:47 refresh (systemd timer `fds-refresh.timer`) stops on a dirty working tree.
 5. **Point in time.** A signal dated t uses only data known at t (closes up to t, publication lags in `configs/`). Trades happen after the signal. Walk forward only; never shuffle time. AI or LLM signals on past text are tested on forward months only (the models have read the news).
-6. **Holdouts are run once**, by the pre-registered rule, behind a `--test` flag. Used in this repo: none yet.
+6. **Holdouts are run once**, by the pre-registered rule, behind a `--test` flag. Used in this repo: 2015-01 to 2026-11 for ETF trend designs (portfolio v2, 2026-12-07: not supported).
 7. **Count every trial** with `lib.trials.log_trial` (appends to `experiments/trials.csv`). Costs, financing and turnover in every strategy result.
 
 ## Layout

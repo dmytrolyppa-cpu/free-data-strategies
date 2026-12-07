@@ -2,6 +2,10 @@
 
 Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
 
+## 2026-12-07: portfolio v2 test and conclusion
+- The user said go; the v2 test (2015-01 to 2026-11) was run once: not supported (alpha -1.4% a year, t -0.75). The ETF trend design stops; no paper trading. 2015-2026 is used for trend designs.
+- Program conclusion written (`docs/findings/conclusion_2026-12.md`). Next research line: insider buying from SEC Form 4, in a separate session with its own design and pre-registration.
+
 ## 2026-12-07: portfolio v2
 - Portfolio v1 stops at development. Its test was not run, so 2015-2026 stays untouched for v2 (`prereg/portfolio_v2.md`).
 - v2 primary test: trend only. Momentum and carry are not run in v2, in development or in the test.
