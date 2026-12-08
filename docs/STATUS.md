@@ -27,13 +27,10 @@ As of 2026-12-07. Keep this file short: current state and next step only. Decisi
   - The ETF trend design stops; no paper trading. 2015-2026 is used for trend designs. `docs/findings/portfolio_v2.md`.
 - **Conclusion of both programs:** `docs/findings/conclusion_2026-12.md`. No edge survived an honest test so far.
 
-## insider_v1: insider purchases from SEC Form 4 (designed 2026-12-07)
-- **Pre-registration:** `prereg/insider_v1.md`. Officer and director open-market purchases of at least $25k, routine insiders and 10b5-1 trades excluded. Held 126 trading days. Costs 25-75 bps per side by liquidity.
-- **Periods:** development 2006-2015. Test 2016-01 to 2026-09, run once.
-- **Power:** borderline. The smallest detectable net alpha in the test is 3.0-4.9% a year, against a realistic 0-4%.
-- **Gates before any return:** price coverage of at least 85% (survivorship), and a detectable alpha of at most 4% a year.
-- No data fetched and no code written yet.
+## insider_v1: insider purchases from SEC Form 4 (stopped 2026-12-08)
+- Pre-registered 2026-12-07 (`prereg/insider_v1.md`): officer and director purchases of at least $25k, 126-day hold, test 2016-01 to 2026-09.
+- **Stopped at the coverage gate, before any return:** Yahoo has prices for at most 74.9% of the 43,870 test events (gate 85%), and 2016-2019 are below the 70% yearly floor. Shorter windows fail the power gate. `docs/findings/insider_v1.md`.
+- The test period is still unused. A rerun is possible only with paid prices that include delisted stocks: `docs/next_session_insider_paid_data.md`.
 
 ## Next steps
-1. `market-data` PRs, one per dataset: `sec_insider_tx`, `ff_factors`, `sec_shares_out`, `stock_daily` and `stock_events`, `sec_issuer_events`. Measure storage on two quarters first.
-2. Coverage gate and power gate, then the development run.
+- None open. A possible next session: insider_v1 with paid price data (prompt above), at the user's choice.

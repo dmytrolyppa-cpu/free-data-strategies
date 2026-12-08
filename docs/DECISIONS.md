@@ -2,6 +2,12 @@
 
 Dated log of the decisions that shaped the research, newest first. One line each; the reasoning is in the findings or the PR. Add a line whenever the user decides something that changes a design, a rule or the data.
 
+## 2026-12-08: insider_v1 stopped at the coverage gate
+- The pre-registered survivorship gate fails with free prices: at most 74.9% of the 43,870 test events have a Yahoo price series (gate 85%); 2016-2019 are at 59-69% (gate 70% every year). No return was computed; the 2016-01 to 2026-09 test period stays unused. `docs/findings/insider_v1.md`.
+- A shorter test window was considered (2020-2026) and rejected: about 82% coverage, still below the gate, and a detectable alpha of 3.9-6.2%/yr fails the power gate.
+- The study stops. A rerun only with paid price data that includes delisted stocks; prompt for that session: `docs/next_session_insider_paid_data.md`.
+- New protocol rule 2a: check coverage of the universe in the data before power and before fetching.
+
 ## 2026-12-07: insider_v1 design (SEC Form 4 insider purchases)
 - New track `insider_v1` in this repository, not a new repo: same protocol, trial log and CI. The scope widens from ETF sleeves to event-driven single-stock signals from free data.
 - Primary signal: open-market purchases (code P) by officers or directors, at least $25,000 per issuer and filing date. Excluded: routine insiders (Cohen-Malloy-Pomorski, from 2009) and flagged 10b5-1 trades (from 2023). Clusters, large-vs-holdings and CEO/CFO-only are secondaries.

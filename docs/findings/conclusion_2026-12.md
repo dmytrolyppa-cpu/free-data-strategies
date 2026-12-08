@@ -50,3 +50,7 @@ Trials logged in this repo: 36 variants over three runs. Deflated Sharpe ratio o
 - No v3 of the ETF trend design on the same history. 2015-2026 is used for trend designs, and 2005-2014 has been seen twice.
 - No paper trading of v2: the decision rule says stop.
 - No real money on anything in either repo.
+
+## Postscript 2026-12-08: insider_v1
+- The first event-driven track (SEC Form 4 insider purchases) was designed, pre-registered and stopped at its coverage gate before any return was computed: free price data lacks too many delisted stocks (at most 74.9% of test events covered; gate 85%). `docs/findings/insider_v1.md`.
+- Its data (SEC insider transactions, French factors, XBRL shares, Yahoo bars for event stocks) stays in `market-data` for reference.
