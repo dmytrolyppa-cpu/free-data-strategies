@@ -1,0 +1,8 @@
+# insider_v1 coverage gate (prereg/insider_v1.md, section 2, Survivorship step 2; section 3 event rules)
+min_value_usd: 25000        # qualifying purchases per issuer and filing date
+min_price_usd: 2.0          # Form 4 price (median of the qualifying rows)
+max_filing_lag_days: 30     # trade date at most 30 calendar days before the filing date
+test: ["2016-01-01", "2026-09-30"]
+development: ["2006-01-01", "2015-12-31"]
+gate_overall: 0.85          # matched share of test events, overall
+gate_every_year: 0.70       # and in every calendar year
